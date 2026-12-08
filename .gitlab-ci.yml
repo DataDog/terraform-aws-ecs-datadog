@@ -13,6 +13,7 @@ tests:
     # object values for aws_ecs_daemon_task_definition's Set-schema
     # `environment` block ("Cannot use a set of object value in for_each").
     - curl -fsSL https://releases.hashicorp.com/terraform/1.10.5/terraform_1.10.5_linux_amd64.zip -o terraform.zip
+    - echo "0566a24f5332098b15716ebc394be503f4094acba5ba529bf5eb0698ed5e2a90  terraform.zip" | sha256sum -c -
     - unzip terraform.zip > /dev/null
     - mv terraform /usr/local/bin/terraform
     - chmod +x /usr/local/bin/terraform
