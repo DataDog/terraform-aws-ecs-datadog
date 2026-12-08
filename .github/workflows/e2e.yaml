@@ -51,11 +51,14 @@ jobs:
           go-version-file: e2e/go.mod
           cache-dependency-path: e2e/go.sum
 
-      - name: Setup Terraform
-        uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2 v3
-        with:
-          terraform_version: 1.6.6
-          terraform_wrapper: false # Terratest parses raw terraform output
+      # hashicorp/setup-terraform does not verify the archive checksum.
+      - name: Install Terraform
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL https://releases.hashicorp.com/terraform/1.6.6/terraform_1.6.6_linux_amd64.zip -o terraform.zip
+          echo "d117883fd98b960c5d0f012b0d4b21801e1aea985e26949c2d1ebb39af074f00  terraform.zip" | sha256sum -c -
+          unzip -q terraform.zip terraform -d "$RUNNER_TEMP/terraform"
+          echo "$RUNNER_TEMP/terraform" >> "$GITHUB_PATH"
 
       # GitHub OIDC role in the serverless sandbox account. See serverless-ci/e2e/terraform/aws/oidc-roles.tf.
       - name: Configure AWS credentials via OIDC
