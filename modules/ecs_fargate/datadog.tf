@@ -417,7 +417,7 @@ locals {
         image                  = "${var.dd_registry}:${var.dd_image_version}"
         essential              = false
         readonlyRootFilesystem = true
-        command                = ["/bin/sh", "-c", "cp -vnR /etc/datadog-agent/* /agent-config/ && exit 0"]
+        command                = ["/bin/sh", "-c", "cp -nR /etc/datadog-agent/* /agent-config/ && exit 0"]
         mountPoints = [
           {
             sourceVolume  = "agent-config"
